@@ -40,6 +40,7 @@ function vpy {
 	deactivate
 }
 
+alias mkvenv="python -m venv .venv"
 function thisvenv {
 	# assume you have something named like this in this directory
 	source .*venv/bin/activate

@@ -159,6 +159,7 @@ alias fileshere="dc nautilus ."
 alias fh="fileshere"
 alias dfh="dc nautilus $HOME/Downloads"
 alias jpnb="dc jupyter-notebook"
+alias minecraft="flatpak run org.prismlauncher.PrismLauncher --launch 26.3"
 
 # reload after updates
 alias sb="source ~/.bashrc"
@@ -195,7 +196,7 @@ alias helpme="killall compton && sleep 1 && setsid /usr/bin/compton > /dev/null 
 source ${HOME}/.aliases_dmenu.sh
 
 # pope
-alias sl="[[ $(( $RANDOM % 2 )) -eq 0 ]] && /usr/games/sl-1 || pope"
+alias sl='[[ $(( $RANDOM % 2 )) -eq 0 ]] && /usr/games/sl-1 || pope'
 alias bs="pope"
 alias pg="pope"
 alias pd="pope"
