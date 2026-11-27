@@ -4,6 +4,7 @@ easy
 - Run fontsetup.sh automaticall IF you don't already have the font installed/configured
 - SCDIR env variable instead of hardcoding ~/Pictures
 - clean up bin
+- i3-save advanced kitty handling (which we will never use probably)
 
 medium
 - bfs early exit if not -f

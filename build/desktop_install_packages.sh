@@ -50,6 +50,21 @@ if [[ -z $(command -v xsct) ]]; then
 	rm -rf sct
 fi
 
+#restore i3 sessions, save these scripts to ~/apps
+if [[ ! -d "$HOME/apps/i3-restore" ]]; then
+	mkdir -p ~/apps
+	pushd ~/apps
+	git clone https://github.com/jdholtz/i3-restore.git
+	pushd i3-restore
+
+	pip install -r requirements.txt
+
+	popd
+	popd
+else
+	echo "i3-restore already installed"
+fi
+
 #install touchegg from source, which may or may not work this time
 if [[ -z $(command -v touchegg) ]]; then
 	sudo apt install libudev-dev libinput-dev libpugixml-dev libcairo2-dev libx11-dev libxtst-dev libxrandr-dev libxi-dev libglib2.0-dev libgtk-3-dev

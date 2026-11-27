@@ -200,6 +200,26 @@ mode "resize" {
 
 bindsym $mod+r mode "resize"
 
+
+# Give options to safely exit with saving state
+# If you do regular systemctl shutdown, we don't get a hook and we can't call this crap
+# This is literally just pasted from the example code on i3-save github
+mode "exit: [l]ogout, [r]eboot, [h]ibernate, [s]leep, [p]oweroff" {
+    bindsym l exec "${HOME}/apps/i3-restore/i3-save && i3-msg 'exit'"
+    bindsym r exec "${HOME}/apps/i3-restore/i3-save && systemctl reboot"
+    bindsym h exec systemctl hibernate
+    bindsym s exec systemctl suspend
+    bindsym p exec "${HOME}/apps/i3-restore/i3-save && systemctl poweroff"
+    # Fallback if script fails to save
+    bindsym Return exec i3-msg exit
+    bindsym Escape mode "default"
+}
+
+bindsym $mod+Shift+e mode "exit: [l]ogout, [r]eboot, [h]ibernate, [s]leep, [p]oweroff";
+
+#since this runs on startup, we can restore whatever was saved last, and tell it to autosave every 10 minutes
+exec --no-startup-id ${HOME}/apps/i3-restore/i3-restore --save-interval 10
+
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
 bar {
