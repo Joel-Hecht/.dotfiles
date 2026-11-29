@@ -7,6 +7,20 @@ function editor {
 	${EDITOR} "$@"
 }
 
+function rust {
+	[[ -d $HOME/.test-rust ]] || cp -rL $HOME/.template-rust $HOME/.test-rust
+	cd $HOME/.test-rust
+	sed -i 's/template/test/' Cargo.toml
+	if [[ -n $1 ]]; then
+		cargo $@
+	else
+		vi src/main.rs
+		cargo run
+	fi
+	cd - >/dev/null
+}
+alias dust="rm -rf $HOME/.test-rust"
+
 # search replace, might not work
 function sr {
 	sed -i "s/$1/$2/g" $(fd -t f -X grep -lI .)
